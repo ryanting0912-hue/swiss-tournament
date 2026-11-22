@@ -446,10 +446,335 @@
         .rank-2 { color: var(--silver); }
         .rank-3 { color: var(--bronze); font-size: 1.5rem; }
         .rank-4 { color: var(--accent-color); font-size: 1.35rem; }
+
+        /* ================= 跨裝置網址/代碼備份工具列 & 提示 ================= */
+        .sidebar-backup-bar {
+            padding: 10px 14px;
+            background: #1a1a1a;
+            border-bottom: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .sidebar-backup-btns {
+            display: flex;
+            gap: 6px;
+        }
+        .sidebar-tool-btn {
+            flex: 1;
+            background: #282828;
+            color: #ddd;
+            border: 1px solid #484848;
+            padding: 6px 8px;
+            margin: 0;
+            font-size: 0.8rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .sidebar-tool-btn:hover:not(:disabled) {
+            background: var(--accent-color);
+            color: #000;
+            border-color: var(--accent-color);
+            transform: none;
+        }
+        .import-code-box {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: #121212;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid var(--accent-color);
+        }
+        .import-code-box.open {
+            display: flex;
+        }
+        .import-code-box textarea {
+            width: 100%;
+            height: 64px;
+            background: #222;
+            color: #fff;
+            border: 1px solid #444;
+            border-radius: 4px;
+            padding: 6px;
+            font-size: 0.82rem;
+            resize: vertical;
+            box-sizing: border-box;
+            font-family: monospace;
+        }
+        .history-share-row {
+            display: flex;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        .history-btn.share-btn {
+            background: #22303c;
+            color: var(--accent-color);
+            border: 1px solid #2e5670;
+            font-size: 0.78rem;
+            padding: 5px 6px;
+        }
+        .history-btn.share-btn:hover:not(:disabled) {
+            background: var(--accent-color);
+            color: #000;
+        }
+        .toast-banner {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #15261d;
+            color: var(--success);
+            border: 2px solid var(--success);
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            display: none;
+            max-width: 380px;
+            line-height: 1.4;
+        }
+
+        /* ================= 首頁右上角「自定義場次」按鈕與畫面 ================= */
+        .custom-entry-btn {
+            position: fixed;
+            top: 24px;
+            right: 28px;
+            z-index: 950;
+            background: #1e1e1e;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            padding: 12px 22px;
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0, 210, 255, 0.25);
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+        .custom-entry-btn:hover:not(:disabled) {
+            background: var(--accent-color);
+            color: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 210, 255, 0.45);
+        }
+        .custom-section {
+            background: #161616;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+        .custom-section h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            text-align: left;
+            font-size: 1.15rem;
+            border-bottom: 1px solid #2e2e2e;
+            padding-bottom: 8px;
+        }
+        .custom-grid-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            align-items: end;
+        }
+        .custom-field label {
+            display: block;
+            font-size: 0.9rem;
+            color: #bbb;
+            margin-bottom: 4px;
+            font-weight: bold;
+        }
+        .custom-field input, .custom-field select {
+            margin: 0;
+        }
+        .custom-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+            align-items: center;
+        }
+        .custom-tool-btn {
+            background: #2a2a2a;
+            color: #eee;
+            border: 1px solid #555;
+            padding: 7px 13px;
+            margin: 0;
+            font-size: 0.88rem;
+            border-radius: 6px;
+        }
+        .custom-tool-btn:hover:not(:disabled) {
+            background: var(--accent-color);
+            color: #000;
+            border-color: var(--accent-color);
+            transform: none;
+        }
+        .custom-tool-btn.active-mode {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background: rgba(0, 210, 255, 0.12);
+        }
+        .custom-match-pair-group {
+            background: #1f1f1f;
+            border: 1px solid #383838;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+        }
+        .custom-match-pair-group.non-ko-group {
+            border-left-color: #666;
+            opacity: 0.88;
+        }
+        .custom-pair-header {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .custom-player-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #292929;
+            border: 1px solid #444;
+            border-radius: 6px;
+            padding: 8px 10px;
+            margin-bottom: 6px;
+            cursor: grab;
+            transition: border-color 0.2s, background 0.2s, transform 0.15s;
+        }
+        .custom-player-row:last-child {
+            margin-bottom: 0;
+        }
+        .custom-player-row:active {
+            cursor: grabbing;
+        }
+        .custom-player-row.dragging {
+            opacity: 0.45;
+            border: 1px dashed var(--accent-color);
+        }
+        .custom-player-row.drag-over {
+            border: 2px solid var(--success);
+            background: #233329;
+        }
+        .drag-handle {
+            color: #888;
+            font-size: 1.2rem;
+            cursor: grab;
+            user-select: none;
+            padding: 0 4px;
+        }
+        .slot-badge {
+            background: #161616;
+            color: var(--accent-color);
+            border: 1px solid #3a3a3a;
+            font-size: 0.78rem;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+            min-width: 78px;
+            text-align: center;
+        }
+        .custom-player-row input[type="text"] {
+            margin: 0;
+            padding: 7px 10px;
+            font-size: 0.95rem;
+            flex: 1;
+            min-width: 110px;
+        }
+        .custom-score-box {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+        .custom-score-box input[type="number"] {
+            width: 68px;
+            margin: 0;
+            padding: 7px 6px;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+        .mini-btn {
+            background: #383838;
+            color: #fff;
+            border: 1px solid #555;
+            padding: 5px 8px;
+            margin: 0;
+            font-size: 0.78rem;
+            border-radius: 4px;
+        }
+        .mini-btn:hover:not(:disabled) {
+            background: var(--accent-color);
+            color: #000;
+            transform: none;
+        }
+        .custom-vs-divider {
+            text-align: center;
+            font-size: 0.78rem;
+            font-weight: bold;
+            color: #888;
+            margin: 3px 0;
+            letter-spacing: 2px;
+        }
+        .ko-history-config-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .ko-history-card {
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+        .ko-history-card.active-target {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 12px rgba(0, 210, 255, 0.25);
+        }
+        .custom-footer-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #333;
+        }
+        .btn-start-custom {
+            background: var(--success);
+            color: #000;
+            font-size: 1.2rem;
+            padding: 14px 36px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 255, 135, 0.3);
+        }
+        .btn-start-custom:hover:not(:disabled) {
+            background: #00d673;
+            color: #000;
+            transform: scale(1.04);
+        }
         /* ================================================= */
     </style>
 </head>
 <body>
+
+    <!-- 提示訊息 Toast -->
+    <div id="toast-banner" class="toast-banner"></div>
+
+    <!-- 首頁右上角「自定義場次」入口按鍵 -->
+    <button id="btn-custom-match-entry" class="custom-entry-btn" onclick="openCustomMatchScreen()">
+        ⚙️ 自定義場次
+    </button>
 
     <!-- 左側可彈出、收起的歷史紀錄欄位 -->
     <aside id="history-sidebar" class="history-sidebar">
@@ -459,6 +784,21 @@
         <div class="sidebar-header">
             <h3>📋 賽事歷史紀錄</h3>
             <button class="sidebar-collapse-inner-btn" onclick="toggleHistorySidebar()">◀ 收起</button>
+        </div>
+        <div class="sidebar-backup-bar">
+            <div class="sidebar-backup-btns">
+                <button class="sidebar-tool-btn" onclick="toggleImportCodeBox()">📥 貼上代碼/網址</button>
+                <button class="sidebar-tool-btn" onclick="exportAllHistoryFile()">📤 匯出備份檔</button>
+                <button class="sidebar-tool-btn" onclick="document.getElementById('import-file-input').click()">📂 匯入檔案</button>
+                <input type="file" id="import-file-input" accept=".json" style="display:none" onchange="importHistoryFromFile(event)">
+            </div>
+            <div id="import-code-box" class="import-code-box">
+                <textarea id="import-code-textarea" placeholder="在此貼上「接續賽程網址」或「備份代碼」..."></textarea>
+                <div style="display:flex; gap:6px;">
+                    <button class="history-btn resume-btn" onclick="confirmImportFromCode()">確定還原並接續</button>
+                    <button class="history-btn rename-btn" onclick="toggleImportCodeBox(false)">取消</button>
+                </div>
+            </div>
         </div>
         <div id="history-list" class="sidebar-list"></div>
     </aside>
@@ -472,8 +812,106 @@
         </div>
     </div>
 
-    <div id="screen-2" class="screen">
+    <!-- 自定義場次 (恢復 / 復刻賽程) 畫面 -->
+    <div id="screen-custom" class="screen">
         <div class="top-nav-bar">
+            <button class="btn-back-home" onclick="returnToHome()">🏠 返回首頁</button>
+        </div>
+        <h1>⚙️ 自定義場次 (恢復 / 復刻賽程)</h1>
+        <p style="text-align:center; color:#aaa; margin-top:-5px; margin-bottom:20px;">
+            自由設定參賽名單、牌組、目前積分、賽程階段與對戰配對順序，按下右下角「開始」即可直接接續該場比賽。
+        </p>
+
+        <!-- 第一步：場次與賽制設定 -->
+        <div class="custom-section">
+            <h3>1️⃣ 賽程階段與場次設定</h3>
+            <div class="custom-grid-row">
+                <div class="custom-field">
+                    <label for="custom-title">賽事紀錄名稱</label>
+                    <input type="text" id="custom-title" placeholder="例如: 門市賽復刻場">
+                </div>
+                <div class="custom-field">
+                    <label for="custom-player-count">參賽總人數 (至少 2 人)</label>
+                    <input type="number" id="custom-player-count" min="2" value="8" onchange="onCustomPlayerCountChange(this.value)">
+                </div>
+                <div class="custom-field">
+                    <label for="custom-stage-select">目前賽程階段</label>
+                    <select id="custom-stage-select" onchange="onCustomStageChange(this.value)">
+                        <option value="swiss">⚔️ 瑞士輪階段 (Swiss)</option>
+                        <option value="ko">🔥 單/雙淘汰賽階段 (Knockout)</option>
+                    </select>
+                </div>
+                <div class="custom-field" id="custom-swiss-total-field">
+                    <label for="custom-swiss-total">瑞士輪總場數</label>
+                    <input type="number" id="custom-swiss-total" min="1" value="3" onchange="onCustomSwissTotalChange(this.value)">
+                </div>
+                <div class="custom-field" id="custom-round-field">
+                    <label for="custom-round-select" id="custom-round-label">目前進行場次</label>
+                    <select id="custom-round-select" onchange="onCustomRoundChange(this.value)"></select>
+                </div>
+                <div class="custom-field" id="custom-ko-mode-field" style="display:none;">
+                    <label for="custom-ko-mode-select">淘汰賽規模</label>
+                    <select id="custom-ko-mode-select" onchange="onCustomKoModeChange(this.value)">
+                        <option value="top4_de">四強雙淘汰賽 (前 4 強)</option>
+                        <option value="top8_se">八強單淘汰賽 (前 8 強)</option>
+                    </select>
+                </div>
+                <div class="custom-field" id="custom-gf-format-field" style="display:none;">
+                    <label for="custom-gf-format-select">冠亞總決賽賽制</label>
+                    <select id="custom-gf-format-select" onchange="customState.gfFormat = this.value;">
+                        <option value="bo1">BO1 (單場決勝)</option>
+                        <option value="bo3">BO3 (三戰兩勝)</option>
+                    </select>
+                </div>
+                <div class="custom-field">
+                    <label for="custom-timer-minutes">本場初始計時 (分鐘)</label>
+                    <input type="number" id="custom-timer-minutes" min="1" value="25">
+                </div>
+            </div>
+        </div>
+
+        <!-- 第二步：選手名單、分數與拖曳配對 -->
+        <div class="custom-section">
+            <h3>2️⃣ 選手名單、牌組、目前分數與對戰配對順序（可按住拖曳排列）</h3>
+            <div class="custom-toolbar">
+                <button type="button" id="btn-drag-mode-toggle" class="custom-tool-btn active-mode" onclick="toggleCustomDragMode()">
+                    🔄 拖曳模式：交換位置 (推薦配對用)
+                </button>
+                <button type="button" class="custom-tool-btn" onclick="sortCustomPlayersByScore()">
+                    ⚡ 依目前分數高→低排序
+                </button>
+                <button type="button" id="btn-custom-seed-order" class="custom-tool-btn" style="display:none;" onclick="arrangeCustomPlayersByStandardSeeds()">
+                    🏅 依分數排入標準種子對戰位 (1v4, 2v3 / 1v8, 4v5...)
+                </button>
+                <button type="button" class="custom-tool-btn" onclick="shuffleCustomPlayers()">
+                    🎲 隨機打亂配對
+                </button>
+                <button type="button" class="custom-tool-btn" onclick="resetCustomScoresToZero()">
+                    🧹 全員分數歸零
+                </button>
+            </div>
+            <div id="custom-players-container"></div>
+        </div>
+
+        <!-- 第三步：若為淘汰賽第 2 場之後，可設定前置場次勝負結果 -->
+        <div id="custom-ko-history-section" class="custom-section" style="display:none;">
+            <h3>3️⃣ 淘汰賽前置場次結果與本場對戰確認</h3>
+            <p style="color:#aaa; font-size:0.9rem; margin-top:0;">
+                您選擇從淘汰賽中途場次開始，請確認前幾場的獲勝者，系統將自動推算本場對戰組合與已淘汰名次：
+            </p>
+            <div id="custom-ko-history-container" class="ko-history-config-grid"></div>
+        </div>
+
+        <div class="custom-footer-bar">
+            <button type="button" class="btn-back-home" style="padding: 12px 20px; font-size:1rem;" onclick="returnToHome()">取消返回</button>
+            <button type="button" class="btn-start-custom" onclick="startCustomTournament()">開始 (接續比賽) ▶</button>
+        </div>
+    </div>
+
+    <div id="screen-2" class="screen">
+        <div class="top-nav-bar" style="gap: 8px;">
+            <button class="btn-back-home" onclick="copyCurrentTournamentUrl()">🔗 複製接續網址</button>
+            <button class="btn-back-home" onclick="copyCurrentTournamentCode()">📋 複製備份代碼</button>
             <button class="btn-back-home" onclick="returnToHome()">🏠 返回首頁</button>
         </div>
         <h2>請輸入參賽者名單</h2>
@@ -484,14 +922,16 @@
     </div>
 
     <div id="screen-3" class="screen">
-        <div class="top-nav-bar">
+        <div class="top-nav-bar" style="gap: 8px;">
+            <button class="btn-back-home" onclick="copyCurrentTournamentUrl()">🔗 複製接續網址</button>
+            <button class="btn-back-home" onclick="copyCurrentTournamentCode()">📋 複製備份代碼</button>
             <button class="btn-back-home" onclick="returnToHome()">🏠 返回首頁</button>
         </div>
         <div id="round-indicator" class="round-indicator">目前場數: 1 / ?</div>
         <h2 id="round-title">瑞士輪 - 第 1 場</h2>
         
         <div class="timer-container">
-            <div id="timer-display" class="timer-display">00:03</div>
+            <div id="timer-display" class="timer-display">25:00</div>
             <div class="timer-controls">
                 <button onclick="startTimer()">開始</button>
                 <button onclick="pauseTimer()">暫停</button>
@@ -509,14 +949,16 @@
     </div>
 
     <div id="screen-4" class="screen">
-        <div class="top-nav-bar">
+        <div class="top-nav-bar" style="gap: 8px;">
+            <button class="btn-back-home" onclick="copyCurrentTournamentUrl()">🔗 複製接續網址</button>
+            <button class="btn-back-home" onclick="copyCurrentTournamentCode()">📋 複製備份代碼</button>
             <button class="btn-back-home" onclick="returnToHome()">🏠 返回首頁</button>
         </div>
         <div id="ko-round-indicator" class="round-indicator">雙淘汰場數: 1 / 4</div>
         <h2 id="knockout-title">四強雙淘汰賽 (一戰定生死)</h2>
         
         <div class="timer-container">
-            <div id="timer-display-ko" class="timer-display">00:03</div>
+            <div id="timer-display-ko" class="timer-display">25:00</div>
             <div class="timer-controls">
                 <button onclick="startTimer('ko')">開始</button>
                 <button onclick="pauseTimer('ko')">暫停</button>
@@ -554,9 +996,225 @@
         let top8Rankings = [];  // [八強 4 人]
         
         let timerInterval = null;
-        let timeLeft = 3; 
+        let timeLeft = 25 * 60; 
         let isRunning = false;
         let activeTimerMode = 'swiss'; 
+
+        // === Toast 提示訊息 ===
+        let toastTimeout = null;
+        function showToast(msg) {
+            const banner = document.getElementById('toast-banner');
+            if (!banner) return;
+            banner.innerText = msg;
+            banner.style.display = 'block';
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.style.display = 'none';
+            }, 3500);
+        }
+
+        // === 網址與代碼編碼 / 解碼 (UTF-8 Base64 URL-Safe) ===
+        function encodeRecordToCode(rec) {
+            const jsonStr = JSON.stringify(rec);
+            const bytes = new TextEncoder().encode(jsonStr);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) {
+                bin += String.fromCharCode(bytes[i]);
+            }
+            return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function decodeCodeToRecord(inputStr) {
+            let clean = String(inputStr || '').trim();
+            const hashIdx = clean.indexOf('#tour=');
+            if (hashIdx !== -1) {
+                clean = clean.slice(hashIdx + 6);
+            } else if (clean.startsWith('tour=')) {
+                clean = clean.slice(5);
+            }
+            clean = clean.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+            while (clean.length % 4 !== 0) {
+                clean += '=';
+            }
+            const bin = atob(clean);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) {
+                bytes[i] = bin.charCodeAt(i);
+            }
+            const jsonStr = new TextDecoder().decode(bytes);
+            const parsed = JSON.parse(jsonStr);
+            if (!parsed || typeof parsed !== 'object' || !parsed.id) {
+                throw new Error('無效的賽事代碼格式');
+            }
+            return parsed;
+        }
+
+        function syncUrlHashWithRecord(rec) {
+            if (!rec || currentScreenId === 'screen-1' || currentScreenId === 'screen-custom') return;
+            try {
+                const code = encodeRecordToCode(rec);
+                window.history.replaceState(null, '', '#tour=' + code);
+            } catch (e) {
+                console.error('更新網址參數失敗:', e);
+            }
+        }
+
+        function clearUrlHash() {
+            if (window.location.hash) {
+                window.history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+        }
+
+        function copyTextToClipboard(text, successMsg) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(successMsg);
+                }).catch(() => {
+                    fallbackCopyText(text, successMsg);
+                });
+            } else {
+                fallbackCopyText(text, successMsg);
+            }
+        }
+
+        function fallbackCopyText(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (e) {
+                prompt('請手動複製以下內容：', text);
+            }
+            document.body.removeChild(ta);
+        }
+
+        function copyRecordShareUrl(id) {
+            const list = loadHistoryList();
+            const rec = list.find(item => item.id === id);
+            if (!rec) return;
+            const code = encodeRecordToCode(rec);
+            const url = `${window.location.origin}${window.location.pathname}${window.location.search}#tour=${code}`;
+            copyTextToClipboard(url, '✅ 已複製「接續賽程網址」！在任何電腦或帳號打開該網址即可直接接續此場比賽。');
+        }
+
+        function copyRecordShareCode(id) {
+            const list = loadHistoryList();
+            const rec = list.find(item => item.id === id);
+            if (!rec) return;
+            const code = encodeRecordToCode(rec);
+            copyTextToClipboard(code, '✅ 已複製「賽事備份代碼」！可在左側欄點選「貼上代碼/網址」還原。');
+        }
+
+        function copyCurrentTournamentUrl() {
+            saveCurrentTournamentState();
+            if (!currentTournamentId) return;
+            copyRecordShareUrl(currentTournamentId);
+        }
+
+        function copyCurrentTournamentCode() {
+            saveCurrentTournamentState();
+            if (!currentTournamentId) return;
+            copyRecordShareCode(currentTournamentId);
+        }
+
+        function toggleImportCodeBox(forceState) {
+            const box = document.getElementById('import-code-box');
+            if (!box) return;
+            const shouldOpen = typeof forceState === 'boolean' ? forceState : !box.classList.contains('open');
+            box.classList.toggle('open', shouldOpen);
+            if (shouldOpen) {
+                const ta = document.getElementById('import-code-textarea');
+                if (ta) {
+                    ta.value = '';
+                    ta.focus();
+                }
+            }
+        }
+
+        function upsertRecordToHistory(rec) {
+            const list = loadHistoryList();
+            const idx = list.findIndex(item => item.id === rec.id);
+            if (idx !== -1) {
+                list[idx] = rec;
+            } else {
+                list.unshift(rec);
+            }
+            saveHistoryList(list);
+            renderHistorySidebar();
+        }
+
+        function confirmImportFromCode() {
+            const ta = document.getElementById('import-code-textarea');
+            if (!ta || !ta.value.trim()) {
+                alert('請先貼上接續網址或備份代碼！');
+                return;
+            }
+            try {
+                const rec = decodeCodeToRecord(ta.value.trim());
+                upsertRecordToHistory(rec);
+                toggleImportCodeBox(false);
+                resumeTournament(rec.id);
+                showToast(`✅ 成功還原並接續「${rec.title}」！`);
+            } catch (e) {
+                alert('代碼或網址格式無法解析，請確認是否複製完整！');
+            }
+        }
+
+        function exportAllHistoryFile() {
+            saveCurrentTournamentState();
+            const list = loadHistoryList();
+            if (list.length === 0) {
+                alert('目前尚無任何賽事紀錄可匯出！');
+                return;
+            }
+            const blob = new Blob([JSON.stringify(list, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const now = new Date();
+            const dateStr = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+            a.href = url;
+            a.download = `swiss-tournament-backup-${dateStr}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('✅ 已下載全部賽事備份檔 (.json)！');
+        }
+
+        function importHistoryFromFile(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const records = Array.isArray(parsed) ? parsed : (parsed && parsed.id ? [parsed] : null);
+                    if (!records || records.length === 0) {
+                        throw new Error('無效的備份檔');
+                    }
+                    const list = loadHistoryList();
+                    records.forEach(rec => {
+                        if (rec && rec.id) {
+                            const idx = list.findIndex(item => item.id === rec.id);
+                            if (idx !== -1) list[idx] = rec;
+                            else list.unshift(rec);
+                        }
+                    });
+                    saveHistoryList(list);
+                    renderHistorySidebar();
+                    showToast(`✅ 成功匯入 ${records.length} 筆賽事紀錄！`);
+                } catch (err) {
+                    alert('讀取備份檔失敗，請確認檔案格式是否正確！');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
 
         // === 歷史紀錄與 LocalStorage 管理 ===
         function loadHistoryList() {
@@ -622,11 +1280,11 @@
             return decks;
         }
 
-        function createNewTournamentRecord(playerCount) {
+        function createNewTournamentRecord(playerCount, customTitleStr = '') {
             const list = loadHistoryList();
             const now = Date.now();
             const id = 'tour-' + now + '-' + Math.random().toString(36).slice(2, 6);
-            const defaultTitle = `賽事 ${formatTimestamp(now)}`;
+            const defaultTitle = (customTitleStr && customTitleStr.trim()) ? customTitleStr.trim() : `賽事 ${formatTimestamp(now)}`;
             const newRecord = {
                 id: id,
                 title: defaultTitle,
@@ -648,7 +1306,7 @@
                 koSelections: {},
                 finalRankings: [],
                 top8Rankings: [],
-                timeLeft: 3,
+                timeLeft: 25 * 60,
                 activeTimerMode: 'swiss'
             };
             list.unshift(newRecord);
@@ -690,6 +1348,7 @@
             }
 
             saveHistoryList(list);
+            syncUrlHashWithRecord(rec);
             renderHistorySidebar();
         }
 
@@ -753,13 +1412,13 @@
             const list = loadHistoryList();
 
             if (list.length === 0) {
-                container.innerHTML = `<div class="history-empty">尚無賽事紀錄。<br>輸入人數開始新比賽後，<br>系統將自動於此處保存進度！</div>`;
+                container.innerHTML = `<div class="history-empty">尚無賽事紀錄。<br>輸入人數開始新比賽後，<br>系統將自動於此處保存進度！<br><br>亦可點擊上方「貼上代碼/網址」<br>從其他電腦或帳號接續賽程。</div>`;
                 return;
             }
 
             let html = '';
             list.forEach(rec => {
-                const isActive = rec.id === currentTournamentId && currentScreenId !== 'screen-1';
+                const isActive = rec.id === currentTournamentId && currentScreenId !== 'screen-1' && currentScreenId !== 'screen-custom';
                 const statusText = getRecordStatusText(rec);
                 const updatedStr = formatTimestamp(rec.updatedAt || rec.createdAt);
 
@@ -803,6 +1462,10 @@
                             <button class="history-btn rename-btn" onclick="startRenameRecord('${rec.id}')">重新命名</button>
                             <button class="history-btn delete-btn" onclick="startDeleteRecord('${rec.id}')">刪除</button>
                         </div>
+                        <div class="history-share-row">
+                            <button class="history-btn share-btn" onclick="copyRecordShareUrl('${rec.id}')" title="複製跨裝置接續賽程網址">🔗 複製接續網址</button>
+                            <button class="history-btn share-btn" onclick="copyRecordShareCode('${rec.id}')" title="複製賽事備份代碼">📋 複製代碼</button>
+                        </div>
                     `;
                 }
 
@@ -845,6 +1508,7 @@
                 rec.title = newTitle;
                 rec.updatedAt = Date.now();
                 saveHistoryList(list);
+                if (currentTournamentId === id) syncUrlHashWithRecord(rec);
             }
             renamingRecordId = null;
             renderHistorySidebar();
@@ -870,6 +1534,7 @@
             if (currentTournamentId === id) {
                 pauseTimer();
                 currentTournamentId = null;
+                clearUrlHash();
                 goToScreen('screen-1');
             }
             renderHistorySidebar();
@@ -892,7 +1557,7 @@
             gfFormat = rec.gfFormat || 'bo1';
             finalRankings = JSON.parse(JSON.stringify(rec.finalRankings || []));
             top8Rankings = JSON.parse(JSON.stringify(rec.top8Rankings || []));
-            timeLeft = typeof rec.timeLeft === 'number' ? rec.timeLeft : 3;
+            timeLeft = typeof rec.timeLeft === 'number' ? rec.timeLeft : 25 * 60;
             activeTimerMode = rec.activeTimerMode || 'swiss';
 
             document.getElementById('player-count').value = rec.playerCount || (players.length || '');
@@ -938,20 +1603,32 @@
                 goToScreen('screen-4');
             }
 
+            syncUrlHashWithRecord(rec);
             renderHistorySidebar();
         }
 
         function returnToHome() {
-            saveCurrentTournamentState();
+            if (currentScreenId !== 'screen-1' && currentScreenId !== 'screen-custom') {
+                saveCurrentTournamentState();
+            }
             pauseTimer();
+            clearUrlHash();
             goToScreen('screen-1');
             toggleHistorySidebar(true);
             renderHistorySidebar();
         }
 
         // === 畫面切換 ===
+        function updateCustomEntryBtnVisibility(screenId) {
+            const btn = document.getElementById('btn-custom-match-entry');
+            if (btn) {
+                btn.style.display = (screenId === 'screen-1') ? 'block' : 'none';
+            }
+        }
+
         function goToScreen(showId) {
             currentScreenId = showId;
+            updateCustomEntryBtnVisibility(showId);
             document.querySelectorAll('.screen').forEach(el => {
                 el.classList.remove('active');
             });
@@ -960,6 +1637,7 @@
 
         function switchScreen(hideId, showId) {
             currentScreenId = showId;
+            updateCustomEntryBtnVisibility(showId);
             document.getElementById(hideId).classList.remove('active');
             setTimeout(() => {
                 document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
@@ -1007,7 +1685,7 @@
             gfFormat = 'bo1';
             finalRankings = [];
             top8Rankings = [];
-            timeLeft = 3;
+            timeLeft = 25 * 60;
             activeTimerMode = 'swiss';
 
             buildNameInputsDOM(count);
@@ -1752,9 +2430,726 @@
             saveCurrentTournamentState();
         }
 
-        // 頁面載入時渲染左側歷史紀錄欄
+        // ================= 自定義場次 (恢復 / 復刻賽程) 邏輯 =================
+        let customState = {
+            playerCount: 8,
+            stage: 'swiss', // 'swiss' | 'ko'
+            totalSwissRounds: 3,
+            swissRound: '1', // '1'..'N' or 'done'
+            koMode: 'top4_de', // 'top4_de' | 'top8_se'
+            koRound: 1, // 1..4 (top4_de) or 1..3 (top8_se)
+            gfFormat: 'bo1',
+            dragMode: 'swap', // 'swap' (交換位置) | 'insert' (插入排序)
+            players: [],
+            koDecisions: {}
+        };
+        let dragSrcIndex = null;
+
+        function ensureCustomPlayersLength(count) {
+            while (customState.players.length < count) {
+                const idx = customState.players.length + 1;
+                customState.players.push({
+                    id: idx,
+                    name: '',
+                    deck: '',
+                    score: 0
+                });
+            }
+            if (customState.players.length > count) {
+                customState.players = customState.players.slice(0, count);
+            }
+        }
+
+        function openCustomMatchScreen() {
+            pauseTimer();
+            clearUrlHash();
+            toggleHistorySidebar(false);
+
+            if (customState.players.length === 0) {
+                customState.playerCount = 8;
+                customState.totalSwissRounds = 3;
+                ensureCustomPlayersLength(8);
+            }
+
+            const titleInput = document.getElementById('custom-title');
+            if (titleInput && !titleInput.value) {
+                titleInput.value = `復刻賽事 ${formatTimestamp(Date.now())}`;
+            }
+
+            document.getElementById('custom-player-count').value = customState.playerCount;
+            document.getElementById('custom-stage-select').value = customState.stage;
+            document.getElementById('custom-swiss-total').value = customState.totalSwissRounds;
+            document.getElementById('custom-ko-mode-select').value = customState.koMode;
+            document.getElementById('custom-gf-format-select').value = customState.gfFormat;
+
+            syncCustomControlsVisibility();
+            populateCustomRoundOptions();
+            renderCustomPlayersList();
+            renderCustomKoHistorySection();
+            goToScreen('screen-custom');
+        }
+
+        function onCustomPlayerCountChange(val) {
+            let count = parseInt(val, 10);
+            if (isNaN(count) || count < 2) count = 2;
+            if (count > 128) count = 128;
+            document.getElementById('custom-player-count').value = count;
+            customState.playerCount = count;
+            customState.totalSwissRounds = Math.max(1, Math.ceil(Math.log2(count)));
+            document.getElementById('custom-swiss-total').value = customState.totalSwissRounds;
+
+            // 根據人數是否超過 8 人自動切換預設淘汰賽規模
+            customState.koMode = count > 8 ? 'top8_se' : 'top4_de';
+            document.getElementById('custom-ko-mode-select').value = customState.koMode;
+            const maxKoR = customState.koMode === 'top8_se' ? 3 : 4;
+            if (customState.koRound > maxKoR) customState.koRound = 1;
+
+            ensureCustomPlayersLength(count);
+            populateCustomRoundOptions();
+            renderCustomPlayersList();
+            renderCustomKoHistorySection();
+        }
+
+        function onCustomStageChange(stageVal) {
+            customState.stage = stageVal;
+            syncCustomControlsVisibility();
+            populateCustomRoundOptions();
+            renderCustomPlayersList();
+            renderCustomKoHistorySection();
+        }
+
+        function onCustomSwissTotalChange(val) {
+            let total = parseInt(val, 10);
+            if (isNaN(total) || total < 1) total = 1;
+            document.getElementById('custom-swiss-total').value = total;
+            customState.totalSwissRounds = total;
+            if (customState.swissRound !== 'done' && parseInt(customState.swissRound, 10) > total) {
+                customState.swissRound = String(total);
+            }
+            populateCustomRoundOptions();
+        }
+
+        function onCustomKoModeChange(modeVal) {
+            customState.koMode = modeVal;
+            const maxKoR = modeVal === 'top8_se' ? 3 : 4;
+            if (customState.koRound > maxKoR) customState.koRound = 1;
+            populateCustomRoundOptions();
+            renderCustomPlayersList();
+            renderCustomKoHistorySection();
+        }
+
+        function onCustomRoundChange(val) {
+            if (customState.stage === 'swiss') {
+                customState.swissRound = val;
+            } else {
+                customState.koRound = parseInt(val, 10) || 1;
+                renderCustomKoHistorySection();
+            }
+        }
+
+        function syncCustomControlsVisibility() {
+            const isKo = customState.stage === 'ko';
+            document.getElementById('custom-swiss-total-field').style.display = isKo ? 'none' : 'block';
+            document.getElementById('custom-ko-mode-field').style.display = isKo ? 'block' : 'none';
+            document.getElementById('custom-gf-format-field').style.display = isKo ? 'block' : 'none';
+            document.getElementById('btn-custom-seed-order').style.display = isKo ? 'inline-block' : 'none';
+            document.getElementById('custom-round-label').innerText = isKo ? '目前淘汰賽場次' : '目前瑞士輪場次';
+        }
+
+        function populateCustomRoundOptions() {
+            const sel = document.getElementById('custom-round-select');
+            if (!sel) return;
+            sel.innerHTML = '';
+
+            if (customState.stage === 'swiss') {
+                for (let r = 1; r <= customState.totalSwissRounds; r++) {
+                    const opt = document.createElement('option');
+                    opt.value = String(r);
+                    opt.text = `瑞士輪 - 第 ${r} / ${customState.totalSwissRounds} 場`;
+                    if (String(customState.swissRound) === String(r)) opt.selected = true;
+                    sel.appendChild(opt);
+                }
+                const doneOpt = document.createElement('option');
+                doneOpt.value = 'done';
+                doneOpt.text = `瑞士輪已結束 (準備進入淘汰賽)`;
+                if (customState.swissRound === 'done') doneOpt.selected = true;
+                sel.appendChild(doneOpt);
+            } else {
+                if (customState.koMode === 'top8_se') {
+                    const labels = [
+                        '第 1 / 3 場：八強首輪 (8進4)',
+                        '第 2 / 3 場：四強準決賽 (4進2)',
+                        '第 3 / 3 場：冠亞總決賽 (Grand Finals)'
+                    ];
+                    labels.forEach((txt, idx) => {
+                        const r = idx + 1;
+                        const opt = document.createElement('option');
+                        opt.value = String(r);
+                        opt.text = txt;
+                        if (customState.koRound === r) opt.selected = true;
+                        sel.appendChild(opt);
+                    });
+                } else {
+                    const labels = [
+                        '第 1 / 4 場：勝部首輪 (w1, w2)',
+                        '第 2 / 4 場：勝部決賽 (w3) & 敗部首輪 (l1)',
+                        '第 3 / 4 場：敗部決賽 (l2)',
+                        '第 4 / 4 場：冠亞總決賽 (gf1)'
+                    ];
+                    labels.forEach((txt, idx) => {
+                        const r = idx + 1;
+                        const opt = document.createElement('option');
+                        opt.value = String(r);
+                        opt.text = txt;
+                        if (customState.koRound === r) opt.selected = true;
+                        sel.appendChild(opt);
+                    });
+                }
+            }
+        }
+
+        function toggleCustomDragMode() {
+            customState.dragMode = customState.dragMode === 'swap' ? 'insert' : 'swap';
+            const btn = document.getElementById('btn-drag-mode-toggle');
+            if (btn) {
+                btn.innerText = customState.dragMode === 'swap'
+                    ? '🔄 拖曳模式：交換位置 (推薦配對用)'
+                    : '📥 拖曳模式：插入排序';
+            }
+        }
+
+        function sortCustomPlayersByScore() {
+            customState.players.sort((a, b) => (b.score || 0) - (a.score || 0));
+            renderCustomPlayersList();
+            renderCustomKoHistorySection();
+            showToast('⚡ 已依目前積分由高至低排列配對！');
+        }
+
+        function arrangeCustomPlayersByStandardSeeds() {
+            // 先依分數由高至低排序，再將前4或前8排入標準種子對戰組合
+            const sorted = [...customState.players].sort((a, b) => (b.score || 0) - (a.score || 0));
+            if (customState.koMode === 'top8_se' && sorted.length >= 8) {
+                // 八強標準種子桌次: (1 vs 8), (4 vs 5), (2 vs 7), (3 vs 6)
+                const seeded8 = [
+                    sorted[0], sorted[7],
+                    sorted[3], sorted[4],
+                    sorted[1], sorted[6],
+                    sorted[2], sorted[5]
+                ];
+                customState.players = [...seeded8, ...sorted.slice(8)];
+            } else if (sorted.length >= 4) {
+                // 四強標準種子桌次: (1 vs 4), (2 vs 3)
+                const seeded4 = [
+                    sorted[0], sorted[3],
+                    sorted[1], sorted[2]
+                ];
+                customState.players = [...seeded4, ...sorted.slice(4)];
+            } else {
+                customState.players = sorted;
+            }
+            renderCustomPlayersList();
+            renderCustomKoHistorySection();
+            showToast('🏅 已依積分排入標準淘汰賽種子對戰位置！');
+        }
+
+        function shuffleCustomPlayers() {
+            shufflePlayers(customState.players);
+            renderCustomPlayersList();
+            renderCustomKoHistorySection();
+            showToast('🎲 已隨機打亂對戰配對順序！');
+        }
+
+        function resetCustomScoresToZero() {
+            customState.players.forEach(p => { p.score = 0; });
+            renderCustomPlayersList();
+            showToast('🧹 已將所有選手分數歸零！');
+        }
+
+        function updateCustomPlayerField(idx, field, val) {
+            if (!customState.players[idx]) return;
+            if (field === 'score') {
+                const num = parseInt(val, 10);
+                customState.players[idx].score = isNaN(num) ? 0 : num;
+            } else {
+                customState.players[idx][field] = val;
+            }
+            if (customState.stage === 'ko' && customState.koRound > 1) {
+                renderCustomKoHistorySection();
+            }
+        }
+
+        function adjustCustomPlayerScore(idx, delta) {
+            if (!customState.players[idx]) return;
+            customState.players[idx].score = Math.max(0, (parseInt(customState.players[idx].score, 10) || 0) + delta);
+            const scoreInput = document.getElementById(`custom-pscore-${idx}`);
+            if (scoreInput) scoreInput.value = customState.players[idx].score;
+        }
+
+        function moveCustomPlayerRow(idx, dir) {
+            const targetIdx = idx + dir;
+            if (targetIdx < 0 || targetIdx >= customState.players.length) return;
+            const temp = customState.players[idx];
+            customState.players[idx] = customState.players[targetIdx];
+            customState.players[targetIdx] = temp;
+            renderCustomPlayersList();
+            renderCustomKoHistorySection();
+        }
+
+        // === 拖曳事件 (HTML5 Drag & Drop) ===
+        function onCustomRowDragStart(e, idx) {
+            dragSrcIndex = idx;
+            e.currentTarget.classList.add('dragging');
+            if (e.dataTransfer) {
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/plain', String(idx));
+            }
+        }
+
+        function onCustomRowDragOver(e) {
+            e.preventDefault();
+            if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+            e.currentTarget.classList.add('drag-over');
+        }
+
+        function onCustomRowDragLeave(e) {
+            e.currentTarget.classList.remove('drag-over');
+        }
+
+        function onCustomRowDrop(e, targetIdx) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drag-over');
+            if (dragSrcIndex === null || dragSrcIndex === targetIdx) return;
+
+            if (customState.dragMode === 'swap') {
+                const tmp = customState.players[dragSrcIndex];
+                customState.players[dragSrcIndex] = customState.players[targetIdx];
+                customState.players[targetIdx] = tmp;
+            } else {
+                const moved = customState.players.splice(dragSrcIndex, 1)[0];
+                customState.players.splice(targetIdx, 0, moved);
+            }
+            dragSrcIndex = null;
+            renderCustomPlayersList();
+            renderCustomKoHistorySection();
+        }
+
+        function onCustomRowDragEnd(e) {
+            e.currentTarget.classList.remove('dragging');
+            document.querySelectorAll('.custom-player-row').forEach(el => el.classList.remove('drag-over'));
+            dragSrcIndex = null;
+        }
+
+        function getSingleCustomPlayerRowHTML(idx, slotLabel) {
+            const p = customState.players[idx];
+            return `
+                <div class="custom-player-row" draggable="true"
+                    ondragstart="onCustomRowDragStart(event, ${idx})"
+                    ondragover="onCustomRowDragOver(event)"
+                    ondragleave="onCustomRowDragLeave(event)"
+                    ondrop="onCustomRowDrop(event, ${idx})"
+                    ondragend="onCustomRowDragEnd(event)">
+                    <span class="drag-handle" title="按住拖曳以調整對戰位置">☰</span>
+                    <span class="slot-badge">${escapeHtml(slotLabel)}</span>
+                    <input type="text" value="${escapeHtml(p.name)}" placeholder="選手 ${idx + 1} 名稱"
+                        oninput="updateCustomPlayerField(${idx}, 'name', this.value)">
+                    <input type="text" value="${escapeHtml(p.deck)}" placeholder="牌組名稱 (灰底副標)"
+                        oninput="updateCustomPlayerField(${idx}, 'deck', this.value)">
+                    <div class="custom-score-box">
+                        <span style="font-size:0.82rem; color:#aaa;">積分:</span>
+                        <input type="number" id="custom-pscore-${idx}" value="${p.score}" step="1"
+                            oninput="updateCustomPlayerField(${idx}, 'score', this.value)">
+                        <button type="button" class="mini-btn" onclick="adjustCustomPlayerScore(${idx}, 1)" title="+1分 (平局)">+1</button>
+                        <button type="button" class="mini-btn" onclick="adjustCustomPlayerScore(${idx}, 3)" title="+3分 (勝場)">+3</button>
+                    </div>
+                    <div style="display:flex; gap:3px;">
+                        <button type="button" class="mini-btn" onclick="moveCustomPlayerRow(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="上移一格">▲</button>
+                        <button type="button" class="mini-btn" onclick="moveCustomPlayerRow(${idx}, 1)" ${idx === customState.players.length - 1 ? 'disabled' : ''} title="下移一格">▼</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCustomPlayersList() {
+            const container = document.getElementById('custom-players-container');
+            if (!container) return;
+
+            const total = customState.players.length;
+            let html = '';
+
+            if (customState.stage === 'swiss') {
+                for (let i = 0; i < total; i += 2) {
+                    const tableNum = Math.floor(i / 2) + 1;
+                    if (i + 1 < total) {
+                        html += `
+                            <div class="custom-match-pair-group">
+                                <div class="custom-pair-header">
+                                    <span>⚔️ 第 ${tableNum} 桌對戰組合</span>
+                                    <span style="color:#888; font-weight:normal; font-size:0.8rem;">拖曳任一選手至此桌即可配對</span>
+                                </div>
+                                ${getSingleCustomPlayerRowHTML(i, `第 ${tableNum} 桌 - 左`)}
+                                <div class="custom-vs-divider">─── VS ───</div>
+                                ${getSingleCustomPlayerRowHTML(i + 1, `第 ${tableNum} 桌 - 右`)}
+                            </div>
+                        `;
+                    } else {
+                        html += `
+                            <div class="custom-match-pair-group" style="border-left-color: var(--disabled);">
+                                <div class="custom-pair-header" style="color: #aaa;">
+                                    <span>🏳️ 本輪輪空位置 (結算時自動 +3 分)</span>
+                                </div>
+                                ${getSingleCustomPlayerRowHTML(i, `本輪輪空`)}
+                            </div>
+                        `;
+                    }
+                }
+            } else {
+                // 淘汰賽模式
+                const koLimit = customState.koMode === 'top8_se' ? 8 : 4;
+                const matchTitles = customState.koMode === 'top8_se'
+                    ? ['🟦 八強賽 1 (qf1 對戰組合)', '🟦 八強賽 2 (qf2 對戰組合)', '🟦 八強賽 3 (qf3 對戰組合)', '🟦 八強賽 4 (qf4 對戰組合)']
+                    : ['🟦 勝部首輪 1 (w1 對戰組合)', '🟦 勝部首輪 2 (w2 對戰組合)'];
+
+                const activeKoCount = Math.min(total, koLimit);
+                for (let i = 0; i < activeKoCount; i += 2) {
+                    const groupIdx = Math.floor(i / 2);
+                    const groupTitle = matchTitles[groupIdx] || `淘汰賽第 ${groupIdx + 1} 組`;
+                    const tagPrefix = customState.koMode === 'top8_se' ? `八強 ${groupIdx + 1}` : `勝部 ${groupIdx + 1}`;
+                    html += `
+                        <div class="custom-match-pair-group">
+                            <div class="custom-pair-header">
+                                <span>${groupTitle}</span>
+                                <span style="color:#888; font-weight:normal; font-size:0.8rem;">淘汰賽樹狀圖起始對戰組合</span>
+                            </div>
+                            ${getSingleCustomPlayerRowHTML(i, `${tagPrefix} - P1`)}
+                            ${i + 1 < activeKoCount ? `
+                                <div class="custom-vs-divider">─── VS ───</div>
+                                ${getSingleCustomPlayerRowHTML(i + 1, `${tagPrefix} - P2`)}
+                            ` : `
+                                <div class="custom-vs-divider">─── VS 輪空 (Bye) ───</div>
+                            `}
+                        </div>
+                    `;
+                }
+
+                if (total > koLimit) {
+                    html += `
+                        <div class="custom-match-pair-group non-ko-group">
+                            <div class="custom-pair-header" style="color: #aaa;">
+                                <span>📋 其他參賽選手（未進前 ${koLimit} 強，依積分列入八強/瑞士輪紀錄，可拖曳至上方替換）</span>
+                            </div>
+                    `;
+                    for (let i = koLimit; i < total; i++) {
+                        html += getSingleCustomPlayerRowHTML(i, `第 ${i + 1} 順位`);
+                    }
+                    html += `</div>`;
+                }
+            }
+
+            container.innerHTML = html;
+        }
+
+        // === 淘汰賽中途場次推算與前置結果設定 ===
+        function getCustomNormalizedPlayers() {
+            return customState.players.map((p, idx) => ({
+                id: idx + 1,
+                name: (p.name && p.name.trim()) ? p.name.trim() : `選手 ${idx + 1}`,
+                deck: (p.deck && p.deck.trim()) ? p.deck.trim() : '',
+                score: parseInt(p.score, 10) || 0
+            }));
+        }
+
+        function resolveCustomKoMatch(m, decision) {
+            if (!m || !m.p1 || !m.p2) return;
+            if (m.p1.isBye && m.p2.isBye) {
+                m.isDoubleLoss = true;
+                m.winner = { id: 'bye-win-' + m.id, name: '輪空 (Bye)', score: 0, isBye: true, isVacant: true };
+                m.loser = { id: 'bye-loss-' + m.id, name: '輪空 (Bye)', score: 0, isBye: true, isVacant: true };
+            } else if (m.p1.isBye) {
+                m.winner = m.p2;
+                m.loser = m.p1;
+            } else if (m.p2.isBye) {
+                m.winner = m.p1;
+                m.loser = m.p2;
+            } else if (decision === 'p2') {
+                m.winner = m.p2;
+                m.loser = m.p1;
+            } else if (decision === 'dl') {
+                m.isDoubleLoss = true;
+                m.winner = { id: 'bye-dl-win-' + m.id, name: '輪空 (Bye)', score: 0, isBye: true, isVacant: true };
+                m.loser = { id: 'bye-dl-loss-' + m.id, name: '輪空 (Bye)', score: 0, isBye: true, isVacant: true };
+            } else {
+                // 預設 p1 勝
+                m.winner = m.p1;
+                m.loser = m.p2;
+            }
+        }
+
+        function simulateCustomKnockoutState() {
+            const normPlayers = getCustomNormalizedPlayers();
+            const simMode = customState.koMode;
+            const targetRound = customState.koRound;
+            let simKoPlayers = [];
+            let simMatches = {};
+            let simFinalRankings = [];
+            let simTop8Rankings = [];
+
+            if (simMode === 'top8_se') {
+                simKoPlayers = normPlayers.slice(0, 8);
+                while (simKoPlayers.length < 8) {
+                    simKoPlayers.push({ id: 'bye-' + simKoPlayers.length, name: '輪空 (Bye)', score: 0, isBye: true });
+                }
+                // 注意：在自定義畫面中，組別 1~4 直接對應 (0 vs 1), (2 vs 3), (4 vs 5), (6 vs 7)
+                simMatches = {
+                    qf1: { id: 'qf1', title: '八強賽 1', p1: simKoPlayers[0], p2: simKoPlayers[1], winner: null, loser: null },
+                    qf2: { id: 'qf2', title: '八強賽 2', p1: simKoPlayers[2], p2: simKoPlayers[3], winner: null, loser: null },
+                    qf3: { id: 'qf3', title: '八強賽 3', p1: simKoPlayers[4], p2: simKoPlayers[5], winner: null, loser: null },
+                    qf4: { id: 'qf4', title: '八強賽 4', p1: simKoPlayers[6], p2: simKoPlayers[7], winner: null, loser: null },
+                    sf1: { id: 'sf1', title: '四強準決賽 1', p1: null, p2: null, winner: null, loser: null },
+                    sf2: { id: 'sf2', title: '四強準決賽 2', p1: null, p2: null, winner: null, loser: null },
+                    gf1: { id: 'gf1', title: customState.gfFormat === 'bo3' ? '總決賽 (BO3 三戰兩勝)' : '總決賽 (BO1 一戰定生死)', p1: null, p2: null, winner: null, loser: null }
+                };
+
+                if (targetRound > 1) {
+                    ['qf1', 'qf2', 'qf3', 'qf4'].forEach(k => {
+                        resolveCustomKoMatch(simMatches[k], customState.koDecisions[k] || 'p1');
+                    });
+                    simMatches.sf1.p1 = simMatches.qf1.winner;
+                    simMatches.sf1.p2 = simMatches.qf2.winner;
+                    simMatches.sf2.p1 = simMatches.qf3.winner;
+                    simMatches.sf2.p2 = simMatches.qf4.winner;
+
+                    const qfLosers = ['qf1', 'qf2', 'qf3', 'qf4'].map(k => {
+                        const m = simMatches[k];
+                        if (m.isDoubleLoss || !m.loser || m.loser.isBye) return { name: '從缺', isVacant: true, score: -1 };
+                        return m.loser;
+                    });
+                    qfLosers.sort((a, b) => (b.score || 0) - (a.score || 0));
+                    simTop8Rankings = qfLosers;
+                }
+
+                if (targetRound > 2) {
+                    ['sf1', 'sf2'].forEach(k => {
+                        resolveCustomKoMatch(simMatches[k], customState.koDecisions[k] || 'p1');
+                    });
+                    simMatches.gf1.p1 = simMatches.sf1.winner;
+                    simMatches.gf1.p2 = simMatches.sf2.winner;
+
+                    const sfLosers = ['sf1', 'sf2'].map(k => {
+                        const m = simMatches[k];
+                        if (m.isDoubleLoss || !m.loser || m.loser.isBye) return { name: '從缺', isVacant: true, score: -1 };
+                        return m.loser;
+                    });
+                    sfLosers.sort((a, b) => (b.score || 0) - (a.score || 0));
+                    simFinalRankings[2] = sfLosers[0];
+                    simFinalRankings[3] = sfLosers[1];
+                }
+            } else {
+                simKoPlayers = normPlayers.slice(0, 4);
+                while (simKoPlayers.length < 4) {
+                    simKoPlayers.push({ id: 'bye-' + simKoPlayers.length, name: '輪空 (Bye)', score: 0, isBye: true });
+                }
+                // 在自定義畫面中，組別 1 對應 (0 vs 1)，組別 2 對應 (2 vs 3)
+                simMatches = {
+                    w1: { id: 'w1', title: '勝部首輪 1', p1: simKoPlayers[0], p2: simKoPlayers[1], winner: null, loser: null },
+                    w2: { id: 'w2', title: '勝部首輪 2', p1: simKoPlayers[2], p2: simKoPlayers[3], winner: null, loser: null },
+                    w3: { id: 'w3', title: '勝部決賽', p1: null, p2: null, winner: null, loser: null },
+                    l1: { id: 'l1', title: '敗部首輪', p1: null, p2: null, winner: null, loser: null },
+                    l2: { id: 'l2', title: '敗部決賽', p1: null, p2: null, winner: null, loser: null },
+                    gf1: { id: 'gf1', title: customState.gfFormat === 'bo3' ? '總決賽 (BO3 三戰兩勝)' : '總決賽 (BO1 一戰定生死)', p1: null, p2: null, winner: null, loser: null }
+                };
+
+                if (targetRound > 1) {
+                    ['w1', 'w2'].forEach(k => {
+                        resolveCustomKoMatch(simMatches[k], customState.koDecisions[k] || 'p1');
+                    });
+                    simMatches.w3.p1 = simMatches.w1.winner;
+                    simMatches.w3.p2 = simMatches.w2.winner;
+                    simMatches.l1.p1 = simMatches.w1.loser;
+                    simMatches.l1.p2 = simMatches.w2.loser;
+                }
+
+                if (targetRound > 2) {
+                    ['w3', 'l1'].forEach(k => {
+                        resolveCustomKoMatch(simMatches[k], customState.koDecisions[k] || 'p1');
+                    });
+                    simMatches.gf1.p1 = simMatches.w3.winner;
+                    simMatches.l2.p1 = simMatches.w3.loser;
+                    simMatches.l2.p2 = simMatches.l1.winner;
+                    simFinalRankings[3] = (simMatches.l1.isDoubleLoss || !simMatches.l1.loser || simMatches.l1.loser.isBye)
+                        ? { name: '從缺', isVacant: true }
+                        : simMatches.l1.loser;
+                }
+
+                if (targetRound > 3) {
+                    resolveCustomKoMatch(simMatches.l2, customState.koDecisions.l2 || 'p1');
+                    simMatches.gf1.p2 = simMatches.l2.winner;
+                    simFinalRankings[2] = (simMatches.l2.isDoubleLoss || !simMatches.l2.loser || simMatches.l2.loser.isBye)
+                        ? { name: '從缺', isVacant: true }
+                        : simMatches.l2.loser;
+                }
+            }
+
+            return {
+                normPlayers,
+                simKoPlayers,
+                simMatches,
+                simFinalRankings,
+                simTop8Rankings
+            };
+        }
+
+        function onCustomKoDecisionChange(matchKey, val) {
+            customState.koDecisions[matchKey] = val;
+            renderCustomKoHistorySection();
+        }
+
+        function renderCustomKoHistorySection() {
+            const sec = document.getElementById('custom-ko-history-section');
+            const container = document.getElementById('custom-ko-history-container');
+            if (!sec || !container) return;
+
+            if (customState.stage !== 'ko' || customState.koRound <= 1) {
+                sec.style.display = 'none';
+                return;
+            }
+
+            sec.style.display = 'block';
+            const { simMatches } = simulateCustomKnockoutState();
+
+            const roundsKeys = customState.koMode === 'top8_se'
+                ? [['qf1', 'qf2', 'qf3', 'qf4'], ['sf1', 'sf2'], ['gf1']]
+                : [['w1', 'w2'], ['w3', 'l1'], ['l2'], ['gf1']];
+
+            let html = '';
+            // 渲染前置已完成的場次選擇器
+            for (let r = 1; r < customState.koRound; r++) {
+                const keys = roundsKeys[r - 1] || [];
+                keys.forEach(mk => {
+                    const m = simMatches[mk];
+                    if (!m || !m.p1 || !m.p2) return;
+                    const curDec = customState.koDecisions[mk] || 'p1';
+                    const isAutoBye = m.p1.isBye || m.p2.isBye;
+                    html += `
+                        <div class="ko-history-card">
+                            <div style="font-size:0.85rem; color:var(--accent-color); font-weight:bold; margin-bottom:6px;">
+                                前置第 ${r} 輪 - ${escapeHtml(m.title)}
+                            </div>
+                            <div style="font-size:0.9rem; margin-bottom:8px;">
+                                ${escapeHtml(m.p1.name)} <span style="color:#888;">VS</span> ${escapeHtml(m.p2.name)}
+                            </div>
+                            ${isAutoBye ? `
+                                <div style="font-size:0.82rem; color:#999;">此場含輪空，已自動判定晉級</div>
+                            ` : `
+                                <select style="margin:0; padding:6px; font-size:0.9rem;" onchange="onCustomKoDecisionChange('${mk}', this.value)">
+                                    <option value="p1" ${curDec === 'p1' ? 'selected' : ''}>🏆 ${escapeHtml(m.p1.name)} 獲勝</option>
+                                    <option value="p2" ${curDec === 'p2' ? 'selected' : ''}>🏆 ${escapeHtml(m.p2.name)} 獲勝</option>
+                                    <option value="dl" ${curDec === 'dl' ? 'selected' : ''}>💀 雙方雙敗 (皆淘汰)</option>
+                                </select>
+                            `}
+                        </div>
+                    `;
+                });
+            }
+
+            // 渲染本場即將開始的目標對戰預覽
+            const currentKeys = roundsKeys[customState.koRound - 1] || [];
+            currentKeys.forEach(mk => {
+                const m = simMatches[mk];
+                if (!m) return;
+                const p1Name = m.p1 ? m.p1.name : '待定';
+                const p2Name = m.p2 ? m.p2.name : '待定';
+                html += `
+                    <div class="ko-history-card active-target">
+                        <div style="font-size:0.85rem; color:var(--success); font-weight:bold; margin-bottom:6px;">
+                            🎯 本場即將開始 (第 ${customState.koRound} 場) - ${escapeHtml(m.title)}
+                        </div>
+                        <div style="font-size:1.05rem; font-weight:bold; color:#fff;">
+                            ${escapeHtml(p1Name)} <span style="color:var(--accent-color); margin:0 6px;">VS</span> ${escapeHtml(p2Name)}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function startCustomTournament() {
+            const count = customState.playerCount;
+            if (isNaN(count) || count < 2) {
+                alert('參賽人數至少需 2 人！');
+                return;
+            }
+
+            const titleInput = document.getElementById('custom-title');
+            const customTitle = (titleInput && titleInput.value.trim()) ? titleInput.value.trim() : `自定義賽事 ${formatTimestamp(Date.now())}`;
+            const timerMinInput = document.getElementById('custom-timer-minutes');
+            const customMinutes = Math.max(1, parseInt(timerMinInput ? timerMinInput.value : 25, 10) || 25);
+
+            pauseTimer();
+            const normPlayers = getCustomNormalizedPlayers();
+            players = JSON.parse(JSON.stringify(normPlayers));
+            totalSwissRounds = customState.totalSwissRounds;
+            koMode = customState.koMode;
+            gfFormat = customState.gfFormat || 'bo1';
+            timeLeft = customMinutes * 60;
+
+            document.getElementById('player-count').value = count;
+            createNewTournamentRecord(count, customTitle);
+
+            if (customState.stage === 'swiss') {
+                activeTimerMode = 'swiss';
+                knockoutPlayers = [];
+                deMatches = {};
+                deCurrentRound = 1;
+                finalRankings = [];
+                top8Rankings = [];
+
+                if (customState.swissRound === 'done') {
+                    currentRound = totalSwissRounds + 1;
+                    renderSwissCompletedView();
+                } else {
+                    currentRound = parseInt(customState.swissRound, 10) || 1;
+                    // skipTimerReset = true 以保留使用者拖曳排列的順序與自定義計時秒數
+                    renderSwissRound(true);
+                }
+                updateDisplay('swiss');
+                goToScreen('screen-3');
+                saveCurrentTournamentState();
+                showToast(`🚀 已根據自定義設定開始「${customTitle}」！`);
+            } else {
+                activeTimerMode = 'ko';
+                currentRound = totalSwissRounds + 1;
+                const { simKoPlayers, simMatches, simFinalRankings, simTop8Rankings } = simulateCustomKnockoutState();
+                knockoutPlayers = simKoPlayers;
+                deMatches = simMatches;
+                deCurrentRound = customState.koRound;
+                finalRankings = simFinalRankings;
+                top8Rankings = simTop8Rankings;
+
+                seedRoundMatches();
+                renderKnockoutTree();
+                updateDisplay('ko');
+                goToScreen('screen-4');
+                saveCurrentTournamentState();
+                showToast(`🚀 已根據自定義淘汰賽設定開始「${customTitle}」！`);
+            }
+        }
+
+        // 頁面載入時渲染左側歷史紀錄欄，並檢查網址是否帶有 #tour= 接續參數
         window.addEventListener('DOMContentLoaded', () => {
             renderHistorySidebar();
+            updateCustomEntryBtnVisibility(currentScreenId);
+
+            if (window.location.hash && window.location.hash.startsWith('#tour=')) {
+                try {
+                    const rec = decodeCodeToRecord(window.location.hash);
+                    upsertRecordToHistory(rec);
+                    resumeTournament(rec.id);
+                    showToast(`🔗 已從網址自動載入並接續「${rec.title}」！`);
+                } catch (e) {
+                    console.error('從網址還原賽事失敗:', e);
+                }
+            }
         });
     </script>
 </body>
