@@ -2758,6 +2758,7 @@
                         <span style="font-size:0.82rem; color:#aaa;">積分:</span>
                         <input type="number" id="custom-pscore-${idx}" value="${p.score}" step="1"
                             oninput="updateCustomPlayerField(${idx}, 'score', this.value)">
+                        <button type="button" class="mini-btn" onclick="adjustCustomPlayerScore(${idx}, -1)" title="-1分">-1</button>
                         <button type="button" class="mini-btn" onclick="adjustCustomPlayerScore(${idx}, 1)" title="+1分 (平局)">+1</button>
                         <button type="button" class="mini-btn" onclick="adjustCustomPlayerScore(${idx}, 3)" title="+3分 (勝場)">+3</button>
                     </div>
