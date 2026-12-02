@@ -1548,6 +1548,7 @@
             pauseTimer();
             currentTournamentId = rec.id;
             players = JSON.parse(JSON.stringify(rec.players || []));
+            players.forEach(ensurePlayerTiebreakFields);
             currentRound = rec.currentRound || 1;
             totalSwissRounds = rec.totalSwissRounds || Math.ceil(Math.log2(rec.playerCount || 2));
             koMode = rec.koMode || ((rec.playerCount || players.length) > 8 ? 'top8_se' : 'top4_de');
@@ -1704,6 +1705,232 @@
             }
         }
 
+        // === PTCG 官方大賽小分 (Tiebreakers) 背景計算規則 ===
+        // 僅在背景計算排序與晉級種子序，不在畫面顯示小分
+        const TIEBREAK_EPSILON = 1e-9;
+
+        function ensurePlayerTiebreakFields(p) {
+            if (!p || p.isBye || p.isVacant) return;
+            if (typeof p.wins !== 'number') p.wins = 0;
+            if (typeof p.losses !== 'number') p.losses = 0;
+            if (typeof p.draws !== 'number') p.draws = 0;
+            if (typeof p.byes !== 'number') p.byes = 0;
+            if (typeof p.dropped !== 'boolean') p.dropped = false;
+            if (!Array.isArray(p.opponents)) p.opponents = [];
+            if (!p.headToHead || typeof p.headToHead !== 'object') p.headToHead = {};
+            if (typeof p.tiebreakSeed !== 'number') p.tiebreakSeed = Math.floor(Math.random() * 1e9);
+        }
+
+        function computePTCGTiebreakers(allPlayers) {
+            const playerMap = new Map();
+            (allPlayers || []).forEach(p => {
+                if (!p || p.isBye || p.isVacant) return;
+                ensurePlayerTiebreakFields(p);
+                playerMap.set(String(p.id), p);
+            });
+
+            // 單一對手勝率 (Win%)：勝=1, 平=0.5, 敗=0，排除輪空場次；25% 保底；若棄權 (Drop) 上限 75%
+            const winPctMap = new Map();
+            playerMap.forEach((p, idKey) => {
+                const played = p.wins + p.losses + p.draws;
+                let pct;
+                if (played === 0) {
+                    pct = 0.25;
+                } else {
+                    pct = (p.wins + 0.5 * p.draws) / played;
+                    if (pct < 0.25) pct = 0.25;
+                    if (p.dropped && pct > 0.75) pct = 0.75;
+                }
+                winPctMap.set(idKey, pct);
+            });
+
+            // 第一小分：對手勝率 (OMW% / Opponents' Win Percentage)，排除輪空
+            const omwMap = new Map();
+            playerMap.forEach((p, idKey) => {
+                const validOpps = p.opponents
+                    .map(oid => String(oid))
+                    .filter(oid => playerMap.has(oid));
+                if (validOpps.length === 0) {
+                    omwMap.set(idKey, 0.25);
+                } else {
+                    const sum = validOpps.reduce((acc, oid) => acc + winPctMap.get(oid), 0);
+                    omwMap.set(idKey, sum / validOpps.length);
+                }
+            });
+
+            // 第二小分：對手的對手勝率 (OOW% / Opponents' Opponents' Win Percentage)
+            const oowMap = new Map();
+            playerMap.forEach((p, idKey) => {
+                const validOpps = p.opponents
+                    .map(oid => String(oid))
+                    .filter(oid => playerMap.has(oid));
+                if (validOpps.length === 0) {
+                    oowMap.set(idKey, 0.25);
+                } else {
+                    const sum = validOpps.reduce((acc, oid) => acc + omwMap.get(oid), 0);
+                    oowMap.set(idKey, sum / validOpps.length);
+                }
+            });
+
+            return { winPctMap, omwMap, oowMap };
+        }
+
+        function sortPlayersByPTCGStandings(targetList, referencePool = players) {
+            if (!Array.isArray(targetList) || targetList.length <= 1) return targetList;
+
+            const pool = (referencePool && referencePool.length > 0) ? referencePool : targetList;
+            const { omwMap, oowMap } = computePTCGTiebreakers(pool);
+
+            const isInvalid = p => !p || p.isBye || p.isVacant;
+            const getOmw = p => omwMap.has(String(p.id)) ? omwMap.get(String(p.id)) : 0.25;
+            const getOow = p => oowMap.has(String(p.id)) ? oowMap.get(String(p.id)) : 0.25;
+
+            targetList.forEach(p => { if (!isInvalid(p)) ensurePlayerTiebreakFields(p); });
+
+            // 1. 依 積分 → 第一小分 (OMW%) → 第二小分 (OOW%) 排序
+            targetList.sort((a, b) => {
+                const aInv = isInvalid(a);
+                const bInv = isInvalid(b);
+                if (aInv && bInv) return 0;
+                if (aInv) return 1;
+                if (bInv) return -1;
+
+                const scoreDiff = (b.score || 0) - (a.score || 0);
+                if (scoreDiff !== 0) return scoreDiff;
+
+                const omwDiff = getOmw(b) - getOmw(a);
+                if (Math.abs(omwDiff) > TIEBREAK_EPSILON) return omwDiff;
+
+                const oowDiff = getOow(b) - getOow(a);
+                if (Math.abs(oowDiff) > TIEBREAK_EPSILON) return oowDiff;
+
+                return (b.tiebreakSeed || 0) - (a.tiebreakSeed || 0);
+            });
+
+            // 2. 後續比對（PTCG 官方 TOM 規則）：
+            // 若積分、OMW%、OOW% 完全相同：
+            //   - 恰好兩人同分且曾交手過 → 依對戰勝負 (Head-to-Head) 排名
+            //   - 其餘情況（兩人未交手/平局，或三人以上同分）→ 依賽事隨機排序 (tiebreakSeed)
+            let i = 0;
+            while (i < targetList.length) {
+                if (isInvalid(targetList[i])) break;
+                let j = i + 1;
+                while (
+                    j < targetList.length &&
+                    !isInvalid(targetList[j]) &&
+                    (targetList[j].score || 0) === (targetList[i].score || 0) &&
+                    Math.abs(getOmw(targetList[j]) - getOmw(targetList[i])) <= TIEBREAK_EPSILON &&
+                    Math.abs(getOow(targetList[j]) - getOow(targetList[i])) <= TIEBREAK_EPSILON
+                ) {
+                    j++;
+                }
+
+                const groupSize = j - i;
+                if (groupSize === 2) {
+                    const pA = targetList[i];
+                    const pB = targetList[i + 1];
+                    const h2h = (pA.headToHead && typeof pA.headToHead[String(pB.id)] === 'number')
+                        ? pA.headToHead[String(pB.id)]
+                        : 0;
+                    if (h2h < 0) {
+                        targetList[i] = pB;
+                        targetList[i + 1] = pA;
+                    }
+                }
+                i = j;
+            }
+
+            return targetList;
+        }
+
+        function pairSwissPlayersNoRematch(sortedList) {
+            if (sortedList.length <= 2) return [...sortedList];
+
+            const working = [...sortedList];
+            let byePlayer = null;
+
+            // 若為奇數人，優先讓排名最末且尚未輪空過的選手輪空
+            if (working.length % 2 === 1) {
+                let minByes = Infinity;
+                working.forEach(p => {
+                    ensurePlayerTiebreakFields(p);
+                    if (p.byes < minByes) minByes = p.byes;
+                });
+                for (let idx = working.length - 1; idx >= 0; idx--) {
+                    if (working[idx].byes === minByes) {
+                        byePlayer = working.splice(idx, 1)[0];
+                        break;
+                    }
+                }
+            }
+
+            const hasPlayed = (a, b) => Array.isArray(a.opponents) && a.opponents.some(oid => String(oid) === String(b.id));
+
+            // 嘗試以回溯搜尋找出「同分優先且零重複對戰」的配對
+            let stepCount = 0;
+            const STEP_LIMIT = 3000;
+            const used = new Array(working.length).fill(false);
+            const result = [];
+
+            function backtrack(pairedCount) {
+                if (pairedCount === working.length) return true;
+                if (++stepCount > STEP_LIMIT) return false;
+
+                let first = -1;
+                for (let idx = 0; idx < working.length; idx++) {
+                    if (!used[idx]) { first = idx; break; }
+                }
+                if (first === -1) return true;
+
+                used[first] = true;
+                for (let second = first + 1; second < working.length; second++) {
+                    if (!used[second] && !hasPlayed(working[first], working[second])) {
+                        used[second] = true;
+                        result.push(working[first], working[second]);
+                        if (backtrack(pairedCount + 2)) return true;
+                        result.pop();
+                        result.pop();
+                        used[second] = false;
+                    }
+                }
+                used[first] = false;
+                return false;
+            }
+
+            if (backtrack(0)) {
+                if (byePlayer) result.push(byePlayer);
+                return result;
+            }
+
+            // 若無完全零重複解（如輪數過多），退回貪婪配對：優先配對未交手過且排名最接近者
+            const fallback = [];
+            const taken = new Array(working.length).fill(false);
+            for (let i = 0; i < working.length; i++) {
+                if (taken[i]) continue;
+                taken[i] = true;
+                let partner = -1;
+                for (let j = i + 1; j < working.length; j++) {
+                    if (!taken[j] && !hasPlayed(working[i], working[j])) {
+                        partner = j;
+                        break;
+                    }
+                }
+                if (partner === -1) {
+                    for (let j = i + 1; j < working.length; j++) {
+                        if (!taken[j]) { partner = j; break; }
+                    }
+                }
+                if (partner !== -1) {
+                    taken[partner] = true;
+                    fallback.push(working[i], working[partner]);
+                } else {
+                    fallback.push(working[i]);
+                }
+            }
+            if (byePlayer) fallback.push(byePlayer);
+            return fallback;
+        }
+
         function startSwissTournament() {
             const count = parseInt(document.getElementById('player-count').value);
             players = [];
@@ -1711,7 +1938,9 @@
                 const name = document.getElementById(`pname-${i}`).value.trim() || `選手 ${i}`;
                 const deckEl = document.getElementById(`pdeck-${i}`);
                 const deck = deckEl ? deckEl.value.trim() : '';
-                players.push({ id: i, name: name, deck: deck, score: 0 });
+                const playerObj = { id: i, name: name, deck: deck, score: 0 };
+                ensurePlayerTiebreakFields(playerObj);
+                players.push(playerObj);
             }
             // 第一輪瑞士輪以亂數隨機配對
             shufflePlayers(players);
@@ -1741,7 +1970,8 @@
             if (!skipTimerReset) {
                 resetTimer('swiss');
                 if (currentRound > 1) {
-                    players.sort((a, b) => b.score - a.score);
+                    sortPlayersByPTCGStandings(players);
+                    players = pairSwissPlayersNoRematch(players);
                 }
             }
             const container = document.getElementById('swiss-bracket-container');
@@ -1810,23 +2040,61 @@
 
         function endSwissRound() {
             const container = document.getElementById('swiss-bracket-container');
-            const allSelects = container.querySelectorAll('.p1-select, .p2-select');
-            const byes = container.querySelectorAll('input.bye');
+            const rows = container.querySelectorAll('.match-row');
 
-            allSelects.forEach(sel => {
-                let p = players.find(x => x.id == sel.getAttribute('data-id'));
-                if (p) {
-                    if (sel.value === 'win') p.score += 3;
-                    else if (sel.value === 'draw') p.score += 1;
+            rows.forEach(row => {
+                const p1Sel = row.querySelector('.p1-select');
+                const p2Sel = row.querySelector('.p2-select');
+                const byeInput = row.querySelector('input.bye');
+
+                if (p1Sel && p2Sel) {
+                    const p1 = players.find(x => x.id == p1Sel.getAttribute('data-id'));
+                    const p2 = players.find(x => x.id == p2Sel.getAttribute('data-id'));
+                    if (p1 && p2) {
+                        ensurePlayerTiebreakFields(p1);
+                        ensurePlayerTiebreakFields(p2);
+
+                        const r1 = p1Sel.value;
+                        const r2 = p2Sel.value;
+
+                        if (r1 === 'win') { p1.score += 3; p1.wins += 1; }
+                        else if (r1 === 'draw') { p1.score += 1; p1.draws += 1; }
+                        else if (r1 === 'loss') { p1.losses += 1; }
+
+                        if (r2 === 'win') { p2.score += 3; p2.wins += 1; }
+                        else if (r2 === 'draw') { p2.score += 1; p2.draws += 1; }
+                        else if (r2 === 'loss') { p2.losses += 1; }
+
+                        // 紀錄交手對手 (不含輪空) 與對戰紀錄 (Head-to-Head) 供背景小分計算
+                        p1.opponents.push(p2.id);
+                        p2.opponents.push(p1.id);
+
+                        const p2Key = String(p2.id);
+                        const p1Key = String(p1.id);
+                        const prev1 = p1.headToHead[p2Key] || 0;
+                        const prev2 = p2.headToHead[p1Key] || 0;
+                        if (r1 === 'win' && r2 === 'loss') {
+                            p1.headToHead[p2Key] = prev1 + 1;
+                            p2.headToHead[p1Key] = prev2 - 1;
+                        } else if (r2 === 'win' && r1 === 'loss') {
+                            p1.headToHead[p2Key] = prev1 - 1;
+                            p2.headToHead[p1Key] = prev2 + 1;
+                        }
+                    }
+                } else if (byeInput) {
+                    const p = players.find(x => x.id == byeInput.getAttribute('data-id'));
+                    if (p) {
+                        ensurePlayerTiebreakFields(p);
+                        p.score += 3;
+                        p.byes += 1;
+                        // 輪空不計入個人勝率與對手勝率分母 (PTCG 官方規則)
+                    }
                 }
-            });
-            byes.forEach(sel => {
-                let p = players.find(x => x.id == sel.getAttribute('data-id'));
-                if (p) p.score += 3;
             });
 
             currentRound++;
             if (currentRound > totalSwissRounds) {
+                sortPlayersByPTCGStandings(players);
                 renderSwissCompletedView();
             } else {
                 renderSwissRound();
@@ -1840,7 +2108,8 @@
             gfFormat = 'bo1';
             finalRankings = [];
             top8Rankings = [];
-            players.sort((a, b) => b.score - a.score);
+            // 依 PTCG 官方規則排序（積分 → OMW% → OOW% → 對戰紀錄 → 隨機）取 Top 8 / Top 4 與種子序
+            sortPlayersByPTCGStandings(players);
 
             if (players.length > 8) {
                 koMode = 'top8_se';
@@ -2113,7 +2382,7 @@
                     if (top8Rankings && top8Rankings.length === 4) {
                         top8Players = top8Rankings;
                     } else {
-                        const sortedBySwiss = [...players].sort((a, b) => b.score - a.score);
+                        const sortedBySwiss = sortPlayersByPTCGStandings([...players], players);
                         top8Players = sortedBySwiss.slice(4, 8);
                     }
                     const top8HTML = top8Players.map(p => {
@@ -2289,7 +2558,7 @@
                     deMatches.sf2.p1 = deMatches.qf3.winner;
                     deMatches.sf2.p2 = deMatches.qf4.winner;
 
-                    // 八強首輪淘汰的 4 人即為「八強」，依瑞士輪分數由高至低排序
+                    // 八強首輪淘汰的 4 人即為「八強」，依 PTCG 官方積分與小分排序
                     const qfLosers = ['qf1', 'qf2', 'qf3', 'qf4'].map(k => {
                         const m = deMatches[k];
                         if (m.isDoubleLoss || !m.loser || m.loser.isBye) {
@@ -2297,7 +2566,7 @@
                         }
                         return m.loser;
                     });
-                    qfLosers.sort((a, b) => (b.score || 0) - (a.score || 0));
+                    sortPlayersByPTCGStandings(qfLosers, players);
                     top8Rankings = qfLosers;
 
                     deCurrentRound = 2;
@@ -2306,7 +2575,7 @@
                     deMatches.gf1.p1 = deMatches.sf1.winner;
                     deMatches.gf1.p2 = deMatches.sf2.winner;
 
-                    // 四強準決賽淘汰的 2 人即為「四強」，依瑞士輪分數由高至低排序
+                    // 四強準決賽淘汰的 2 人即為「四強」，依 PTCG 官方積分與小分排序
                     const sfLosers = ['sf1', 'sf2'].map(k => {
                         const m = deMatches[k];
                         if (m.isDoubleLoss || !m.loser || m.loser.isBye) {
@@ -2314,7 +2583,7 @@
                         }
                         return m.loser;
                     });
-                    sfLosers.sort((a, b) => (b.score || 0) - (a.score || 0));
+                    sortPlayersByPTCGStandings(sfLosers, players);
                     finalRankings[2] = sfLosers[0];
                     finalRankings[3] = sfLosers[1];
 
@@ -2851,12 +3120,18 @@
 
         // === 淘汰賽中途場次推算與前置結果設定 ===
         function getCustomNormalizedPlayers() {
-            return customState.players.map((p, idx) => ({
-                id: idx + 1,
-                name: (p.name && p.name.trim()) ? p.name.trim() : `選手 ${idx + 1}`,
-                deck: (p.deck && p.deck.trim()) ? p.deck.trim() : '',
-                score: parseInt(p.score, 10) || 0
-            }));
+            return customState.players.map((p, idx) => {
+                const obj = {
+                    id: idx + 1,
+                    name: (p.name && p.name.trim()) ? p.name.trim() : `選手 ${idx + 1}`,
+                    deck: (p.deck && p.deck.trim()) ? p.deck.trim() : '',
+                    score: parseInt(p.score, 10) || 0,
+                    tiebreakSeed: typeof p.tiebreakSeed === 'number' ? p.tiebreakSeed : undefined
+                };
+                ensurePlayerTiebreakFields(obj);
+                p.tiebreakSeed = obj.tiebreakSeed;
+                return obj;
+            });
         }
 
         function resolveCustomKoMatch(m, decision) {
